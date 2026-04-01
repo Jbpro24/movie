@@ -1,0 +1,29 @@
+{
+  "chat.agent.enabled": true,
+  "chat.autopilot.enabled": true,
+  "github.copilot.chat.agent.autoFix": true,
+  "chat.tools.terminal.enableAutoApprove": true,
+  "chat.tools.terminal.outputLocation": "chat",
+  "chat.tools.edits.autoApprove": {
+    "**": true
+  },
+  "chat.tools.terminal.autoApprove": {
+    "npm": true,
+    "pnpm": true,
+    "yarn": true,
+    "node": true,
+    "npx": true,
+    "git status": true,
+    "git diff": true,
+    "git add": true,
+    "git commit": false,
+    "rm": false,
+    "rmdir": false,
+    "del": false,
+    "curl": false,
+    "wget": false,
+    "chmod": false,
+    "chown": false,
+    "/^Remove-Item\\b/i": false
+  }
+}
