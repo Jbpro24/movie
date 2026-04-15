@@ -202,32 +202,29 @@ export default function Page() {
 
       {/* Modal */}
       {randomMovie && (
-        <div className="fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center p-4 z-50">
-          <div className="bg-gray-800 rounded-lg max-w-2xl w-full p-6">
-            <div className="flex gap-6">
-              <Image
-                src={randomMovie.poster}
-                alt={randomMovie.title}
-                width={192}
-                height={288}
-                className="object-cover rounded"
-              />
+        <div className="fixed inset-0 bg-black bg-opacity-70 flex items-center justify-center p-4 z-50">
+                   <div className="bg-gray-800 p-6 rounded-lg max-w-lg w-full">
+                     <div className="flex gap-4">
+                       <Image
+                         src={randomMovie.poster}
+                         alt={randomMovie.title}
+                         width={160}
+                         height={240}
+                         className="rounded object-cover"
+                       />
+       
+                       <div>
+                         <h2 className="text-2xl font-black mb-2">
+                           {randomMovie.title}
+                         </h2>
+       
+                         <p className="text-gray-400 mb-2">{randomMovie.year}</p>
+       
+                         <p className="text-yellow-400 font-bold mb-4">
+                           ⭐ {randomMovie.rating}/10
+                         </p>
 
-              <div>
-                <h2 className="text-3xl font-black mb-2">
-                  {randomMovie.title}
-                </h2>
-
-                <p className="text-gray-400 mb-4">{randomMovie.year}</p>
-
-                <div className="flex items-center gap-2 mb-6">
-                  <span className="text-2xl">⭐</span>
-                  <span className="text-xl font-bold">
-                    {randomMovie.rating}/10
-                  </span>
-                </div>
-
-                <div className="flex gap-3">
+                
                   <button
                     onClick={() => setRandomMovie(null)}
                     className="bg-gray-700 text-white px-4 py-2 rounded font-bold"
@@ -241,7 +238,6 @@ export default function Page() {
                   >
                     Another Random
                   </button>
-                </div>
               </div>
             </div>
           </div>

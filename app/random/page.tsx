@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 import Image from "next/image";
 import { Movie } from "../types/movie";
 
-const sampleMovies: Movie[] = []
+const sampleMovies: Movie[] = [];
 
 export default function Home() {
   const [movie, setMovie] = useState<Movie | null>(null);
@@ -57,8 +57,10 @@ export default function Home() {
   }, []);
 
   return (
-    <main className="min-h-screen bg-black text-white p-10 text-center">
-      <h1 className="text-4xl font-bold text-red-500 mb-4">Random Movie</h1>
+    <main className="min-h-screen bg-black text-white p-4 sm:p-10 text-center">
+      <h1 className="text-3xl sm:text-4xl font-bold text-red-500 mb-4">
+        Random Movie
+      </h1>
 
       {error && (
         <div className="mb-6 p-4 border border-red-500 rounded-lg bg-red-900/50 text-red-200">
@@ -76,9 +78,8 @@ export default function Home() {
 
       {movie && (
         <div className="mt-8 p-6 border border-red-500 rounded-lg max-w-md mx-auto bg-gray-900">
-          <h2 className="text-2xl font-bold text-red-400 mb-4">
+          <h2 className="text-xl sm:text-2xl font-bold text-red-400 mb-4">
             {movie.title}
-            
           </h2>
 
           <Image
@@ -86,17 +87,16 @@ export default function Home() {
             alt={movie.title}
             width={300}
             height={450}
-            className="rounded-lg mx-auto"
+            className="rounded-lg mx-auto w-full max-w-[300px] h-auto"
           />
 
-          <p className="text-gray-200 mt-4">
+          <p className="text-sm sm:text-base text-gray-200 mt-4">
             {movie.overview || "No description available."}
           </p>
 
           <p className="text-gray-400 mt-2">
             Year {movie.year}, Rating {movie.rating.toFixed(1)}
             <span className="text-2xl">⭐</span>
-            
           </p>
 
           {usingSample && (
@@ -107,4 +107,3 @@ export default function Home() {
     </main>
   );
 }
-
